@@ -1,0 +1,58 @@
+<!-- Header Section -->
+<div class="flex justify-between items-center mb-6">
+  <div>
+    <h1 class="text-4xl font-bold mb-2">Accounts</h1>
+    <p class="text-muted-color text-lg">Track and manage your accounts</p>
+  </div>
+  <div class="flex gap-2">
+    <p-button
+      label="Transfer Money"
+      icon="pi pi-arrow-right-arrow-left"
+      severity="info"
+      (onClick)="visibleTransferMoneyDialog.set(true)"
+    />
+    <p-button label="Add Account" icon="pi pi-plus" (onClick)="visibleEditDialog.set(true)" />
+  </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 mt-8">
+  @for (account of accounts(); track account.id) {
+  <div
+    class="card p-6 shadow-6 border-round-3xl text-white surface-overlay overflow-hidden relative mb-0"
+    [style.background]="account.color"
+  >
+    <!-- Header Section -->
+    <div class="flex justify-content-between align-items-start mb-5">
+      <div class="flex flex-column flex-grow-1">
+        <span class="text-xl font-semibold white-space-nowrap">
+          {{ account.name }}
+        </span>
+      </div>
+      <div class="flex flex-column align-items-center gap-1" (click)="editAccount(account.id)">
+        <i class="pi pi-credit-card text-3xl"></i>
+      </div>
+    </div>
+
+    <!-- Balance Section -->
+    <div class="mb-2">
+      <span class="text-sm font-normal opacity-90"> Current Balance </span>
+    </div>
+
+    <div class="flex align-items-center mb-5">
+      <span class="text-4xl font-bold" style="letter-spacing: -0.02em">
+        {{ account.balance | currency : 'EUR' : 'symbol' : '1.2-2' : 'en-US' }}
+      </span>
+    </div>
+  </div>
+  }
+</div>
+
+<app-editor
+  [visibleDialog]="visibleEditDialog()"
+  (visibleDialogChange)="visibleEditDialog.set($event)"
+/>
+
+<app-transfer-money
+  [visibleDialog]="visibleTransferMoneyDialog()"
+  (visibleDialogChange)="visibleTransferMoneyDialog.set($event)"
+/>

@@ -1,0 +1,409 @@
+<!-- Header Section - Desktop Only -->
+<div class="hidden lg:flex justify-between items-center mb-6">
+  <div>
+    <h1 class="text-4xl font-bold mb-2">Transactions</h1>
+    <p class="text-muted-color text-lg">Track and manage your transactions</p>
+  </div>
+  <div class="flex gap-2">
+    <p-button label="Add Transaction" icon="pi pi-plus" (click)="openCreateDialog()" />
+  </div>
+</div>
+
+<!-- Desktop Filters -->
+<div class="hidden lg:block mb-6">
+  <div class="card">
+    <div class="flex items-center justify-between flex-wrap gap-4">
+      <!-- Period Filter Buttons -->
+      <div class="flex gap-2 p-1 bg-surface-100 dark:bg-surface-800 rounded-lg">
+        <button
+          class="period-btn"
+          [class.active]="selectedPeriod() === 'day'"
+          (click)="setPeriod('day')"
+        >
+          Day
+        </button>
+        <button
+          class="period-btn"
+          [class.active]="selectedPeriod() === 'week'"
+          (click)="setPeriod('week')"
+        >
+          Week
+        </button>
+        <button
+          class="period-btn"
+          [class.active]="selectedPeriod() === 'month'"
+          (click)="setPeriod('month')"
+        >
+          Month
+        </button>
+        <button
+          class="period-btn"
+          [class.active]="selectedPeriod() === 'year'"
+          (click)="setPeriod('year')"
+        >
+          Year
+        </button>
+      </div>
+
+      <!-- Date Navigator -->
+      <div class="flex items-center gap-3 relative">
+        <button
+          class="p-2 hover:bg-surface-100 dark:hover:bg-surface-700 rounded-full transition-colors"
+          (click)="navigate('prev')"
+        >
+          <i class="pi pi-chevron-left"></i>
+        </button>
+
+        <button
+          class="text-lg font-semibold hover:bg-surface-100 dark:hover:bg-surface-700 px-4 py-2 rounded-lg transition-colors min-w-[200px] text-center"
+          (click)="toggleDatePicker()"
+        >
+          {{ getPeriodTitle() }}
+        </button>
+
+        <button
+          class="p-2 rounded-full transition-colors"
+          [class.hover:bg-surface-100]="!isNextDisabled()"
+          [class.dark:hover:bg-surface-700]="!isNextDisabled()"
+          [class.opacity-40]="isNextDisabled()"
+          [class.cursor-not-allowed]="isNextDisabled()"
+          [disabled]="isNextDisabled()"
+          (click)="navigate('next')"
+        >
+          <i class="pi pi-chevron-right"></i>
+        </button>
+
+        <!-- Date Picker Backdrop -->
+        @if (showDatePicker()) {
+        <div class="fixed inset-0 z-40" (click)="showDatePicker.set(false)"></div>
+        }
+
+        <!-- Date Picker Dropdown -->
+        @if (showDatePicker()) {
+        <div
+          class="absolute top-full mt-2 z-50 bg-surface-0 dark:bg-surface-900 rounded-lg shadow-lg left-1/2 -translate-x-1/2"
+        >
+          <p-datepicker
+            [ngModel]="selectedDate()"
+            (onSelect)="onDateSelect($event)"
+            [inline]="true"
+            [showWeek]="selectedPeriod() === 'week'"
+            [view]="
+              selectedPeriod() === 'year' ? 'year' : selectedPeriod() === 'month' ? 'month' : 'date'
+            "
+            [maxDate]="getMaxDate()"
+            dateFormat="yy-mm-dd"
+          />
+        </div>
+        }
+      </div>
+
+      <!-- Total Amount -->
+      <div class="text-right">
+        <div class="text-sm text-muted-color mb-1">Total</div>
+        <div class="text-2xl font-bold">{{ getTotalAmount() | currency : 'EUR' }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile View -->
+<div class="lg:hidden">
+  <!-- Period Filters -->
+  <div class="mb-4">
+    <div class="flex gap-2 justify-center mb-4 p-2 bg-surface-100 dark:bg-surface-800 rounded-lg">
+      <button
+        class="period-btn"
+        [class.active]="selectedPeriod() === 'day'"
+        (click)="setPeriod('day')"
+      >
+        Day
+      </button>
+      <button
+        class="period-btn"
+        [class.active]="selectedPeriod() === 'week'"
+        (click)="setPeriod('week')"
+      >
+        Week
+      </button>
+      <button
+        class="period-btn"
+        [class.active]="selectedPeriod() === 'month'"
+        (click)="setPeriod('month')"
+      >
+        Month
+      </button>
+      <button
+        class="period-btn"
+        [class.active]="selectedPeriod() === 'year'"
+        (click)="setPeriod('year')"
+      >
+        Year
+      </button>
+    </div>
+
+    <!-- Date Selector -->
+    <div class="flex items-center justify-center gap-4 mb-4 relative">
+      <button
+        class="p-2 hover:bg-surface-100 dark:hover:bg-surface-700 rounded-full transition-colors"
+        (click)="navigate('prev')"
+      >
+        <i class="pi pi-chevron-left"></i>
+      </button>
+      <button
+        class="text-xl font-bold hover:bg-surface-100 dark:hover:bg-surface-700 px-4 py-2 rounded-lg transition-colors"
+        (click)="toggleDatePicker()"
+      >
+        {{ getPeriodTitle() }}
+      </button>
+      <button
+        class="p-2 rounded-full transition-colors"
+        [class.hover:bg-surface-100]="!isNextDisabled()"
+        [class.dark:hover:bg-surface-700]="!isNextDisabled()"
+        [class.opacity-40]="isNextDisabled()"
+        [class.cursor-not-allowed]="isNextDisabled()"
+        [disabled]="isNextDisabled()"
+        (click)="navigate('next')"
+      >
+        <i class="pi pi-chevron-right"></i>
+      </button>
+
+      <!-- Date Picker Backdrop -->
+      @if (showDatePicker()) {
+      <div class="fixed inset-0 z-40" (click)="showDatePicker.set(false)"></div>
+      }
+
+      <!-- Date Picker Dropdown -->
+      @if (showDatePicker()) {
+      <div
+        class="absolute top-full mt-2 z-50 bg-surface-0 dark:bg-surface-900 rounded-lg shadow-lg"
+      >
+        <p-datepicker
+          [ngModel]="selectedDate()"
+          (onSelect)="onDateSelect($event)"
+          [inline]="true"
+          [showWeek]="selectedPeriod() === 'week'"
+          [view]="
+            selectedPeriod() === 'year' ? 'year' : selectedPeriod() === 'month' ? 'month' : 'date'
+          "
+          [maxDate]="getMaxDate()"
+          dateFormat="yy-mm-dd"
+        />
+      </div>
+      }
+    </div>
+
+    <!-- Total Amount -->
+    <div class="text-center mb-6">
+      <h3 class="text-3xl font-bold">{{ getTotalAmount() | currency : 'EUR' }}</h3>
+    </div>
+  </div>
+
+  <!-- Categories List -->
+  <div class="space-y-2">
+    @for (transaction of transactions(); track transaction.categoryId) {
+    <div class="card p-1! overflow-hidden">
+      <!-- Category Header -->
+      <div
+        class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-surface-50 dark:hover:bg-surface-700 transition-colors"
+        (click)="toggleCategory(transaction.categoryId)"
+      >
+        <div class="flex items-center gap-2 flex-1">
+          <div class="font-semibold">{{ transaction.categoryName }}</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-muted-color text-sm">{{ getCategoryPercentage(transaction) }}%</span>
+          <span class="font-bold">{{ transaction.amount | currency : 'EUR' }}</span>
+          <i
+            class="pi text-sm transition-transform duration-200"
+            [class.pi-chevron-down]="isCategoryExpanded(transaction.categoryId)"
+            [class.pi-chevron-up]="!isCategoryExpanded(transaction.categoryId)"
+          ></i>
+        </div>
+      </div>
+
+      <!-- Expanded Transaction Items -->
+      @if (isCategoryExpanded(transaction.categoryId)) {
+      <div
+        class="border-t border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-800"
+      >
+        @for (item of transaction.items; track item.id) {
+        <div
+          class="flex items-center justify-between px-4 py-2 border-b border-surface-200 dark:border-surface-700 last:border-b-0"
+        >
+          <div class="flex-1 min-w-0 pr-2">
+            <div class="font-medium text-sm truncate">
+              {{ item.description || 'No description' }}
+            </div>
+            <div class="text-xs text-muted-color">{{ item.date | date : 'dd.MM.yyyy' }}</div>
+          </div>
+          <div class="flex items-center gap-2 flex-shrink-0">
+            <span class="font-semibold text-sm">{{ item.amount | currency : 'EUR' }}</span>
+            <div class="flex gap-1">
+              <button
+                class="p-1.5 hover:bg-surface-200 dark:hover:bg-surface-600 rounded-full"
+                (click)="openEditDialog(item.id); $event.stopPropagation()"
+              >
+                <i class="pi pi-pencil text-xs"></i>
+              </button>
+              <button
+                class="p-1.5 hover:bg-red-100 dark:hover:bg-red-900 rounded-full text-red-600"
+                (click)="delete(item); $event.stopPropagation()"
+              >
+                <i class="pi pi-trash text-xs"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+      }
+    </div>
+    }
+  </div>
+
+  <!-- Floating Action Button -->
+  <button
+    class="fixed bottom-6 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-lg hover:shadow-xl transition-shadow flex items-center justify-center"
+    (click)="openCreateDialog()"
+  >
+    <i class="pi pi-plus text-xl"></i>
+  </button>
+</div>
+
+<!-- Desktop Table View -->
+<div class="card hidden lg:block">
+  <p-table
+    [value]="transactions()"
+    dataKey="categoryId"
+    [tableStyle]="{ 'min-width': '60rem' }"
+    [expandedRowKeys]="expandedRows"
+  >
+    <ng-template #header>
+      <tr>
+        <th style="width: 5rem"></th>
+        <th>Category</th>
+        <th>Amount</th>
+        <th>Type</th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-transaction let-expanded="expanded">
+      <tr>
+        <td>
+          <p-button
+            type="button"
+            pRipple
+            [pRowToggler]="transaction"
+            [text]="true"
+            [rounded]="true"
+            [plain]="true"
+            [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"
+          />
+        </td>
+        <td>{{ transaction.categoryName }}</td>
+        <td>{{ transaction.amount | currency : 'EUR' }}</td>
+        <td>
+          @if (incomeCategory()?.id === transaction.categoryId) {
+          <p-tag [value]="'Income'" severity="success" />
+          } @else {
+          <p-tag [value]="'Expense'" severity="warn" />
+          }
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template #expandedrow let-transaction>
+      <tr>
+        <td colspan="7">
+          <div class="p-4">
+            <h5>Transactions for {{ transaction.categoryName }}</h5>
+            <p-table [value]="transaction.items" dataKey="categoryId">
+              <ng-template #header>
+                <tr>
+                  <th>Amount</th>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th></th>
+                </tr>
+              </ng-template>
+              <ng-template #body let-item>
+                <tr>
+                  <td>{{ item.amount | currency : 'EUR' }}</td>
+                  <td>{{ item.date | date : 'dd.MM.yyyy' }}</td>
+                  <td>{{ item.description }}</td>
+                  <td class="flex justify-end gap-2 pr-8!">
+                    <p-button
+                      icon="pi pi-pencil"
+                      class="mr-2"
+                      [rounded]="true"
+                      [outlined]="true"
+                      (click)="openEditDialog(item.id)"
+                    />
+                    <p-button
+                      icon="pi pi-trash"
+                      severity="danger"
+                      [rounded]="true"
+                      [outlined]="true"
+                      (click)="delete(item)"
+                    />
+                  </td>
+                </tr>
+              </ng-template>
+              <ng-template #emptymessage>
+                <tr>
+                  <td colspan="6">There are no transactions in this category yet.</td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<p-dialog
+  [header]="mode() === 'create' ? 'Add New Transaction' : 'Edit Transaction'"
+  [visible]="visibleDialog()"
+  [breakpoints]="{ '960px': '75vw' }"
+  [style]="{ width: '30vw' }"
+  [modal]="true"
+  (onHide)="closeDialog()"
+>
+  <div class="card flex flex-col gap-4">
+    <app-fin-select
+      [field]="form.categoryId"
+      [label]="'Category'"
+      [id]="'category'"
+      [options]="categories()"
+      [optionLabel]="'name'"
+      [optionValue]="'id'"
+      [placeholder]="'Select Category'"
+    />
+    <app-fin-input [field]="form.amount" [label]="'Amount'" [id]="'amount'" />
+    <app-fin-select
+      [field]="form.accountId"
+      [label]="'Account'"
+      [id]="'account'"
+      [options]="accounts()"
+      [optionLabel]="'name'"
+      [optionValue]="'id'"
+      [placeholder]="'Select Account'"
+    />
+    <app-fin-input [field]="form.description" [label]="'Description'" [id]="'description'" />
+    <app-fin-select
+      [field]="form.currency"
+      [label]="'Currency'"
+      [id]="'currency'"
+      [options]="currencies"
+      [optionLabel]="'label'"
+      [optionValue]="'value'"
+      [placeholder]="'Select Currency'"
+    />
+    <app-fin-datepicker [field]="form.date" [label]="'Date'" [id]="'date'" />
+  </div>
+  <ng-template #footer>
+    <p-button label="Save" (onClick)="save()" [disabled]="formInvalid()" />
+  </ng-template>
+</p-dialog>
+
+<p-confirmdialog [style]="{ width: '450px' }" />

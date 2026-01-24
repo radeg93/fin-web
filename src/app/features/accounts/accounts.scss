@@ -1,0 +1,4 @@
+// Make dialog content overflow visible to allow datepicker to expand
+::ng-deep .p-dialog .p-dialog-content {
+  overflow: visible !important;
+}

@@ -1,0 +1,10 @@
+@for (color of colors(); track color.value) {
+<div
+  class="w-10 h-10 rounded-full cursor-pointer flex gap-2"
+  [class.border-2]="isSelected(color.value)"
+  (click)="value.set(color.value)"
+  [style.background]="color.value"
+>
+  <span class="text-white"></span>
+</div>
+}

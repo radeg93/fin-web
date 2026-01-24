@@ -1,0 +1,59 @@
+<p-dialog
+  [header]="mode() === 'create' ? 'Add New Account' : 'Edit Account'"
+  [visible]="visibleDialog()"
+  [breakpoints]="{ '960px': '75vw' }"
+  [style]="{ width: '30vw' }"
+  [modal]="true"
+  (onHide)="closeDialog()"
+>
+  <div class="card flex flex-col gap-4">
+    <app-fin-input [field]="form.name" [label]="'Name'" [id]="'name'" />
+    <app-fin-select
+      [field]="form.type"
+      [label]="'Type'"
+      [id]="'type'"
+      [options]="bankTypes"
+      [optionLabel]="'label'"
+      [optionValue]="'value'"
+      [placeholder]="'Select Type'"
+      (valueChange)="resetBankId()"
+    />
+    <app-fin-input [field]="form.balance" [label]="'Balance'" [id]="'balance'" />
+    <app-fin-select
+      [field]="form.currency"
+      [label]="'Currency'"
+      [id]="'currency'"
+      [options]="currencies"
+      [optionLabel]="'label'"
+      [optionValue]="'value'"
+      [placeholder]="'Select Currency'"
+    />
+    @if (!form.bankId().hidden()) {
+    <app-fin-select
+      [field]="form.bankId"
+      [label]="'Bank'"
+      [id]="'bankId'"
+      [options]="banks()"
+      [optionLabel]="'name'"
+      [optionValue]="'id'"
+      [placeholder]="'Select Bank'"
+    />
+    }
+    <!-- <app-fin-select
+      [field]="form.color"
+      [label]="'Color'"
+      [id]="'color'"
+      [options]="gradients"
+      [optionLabel]="'label'"
+      [optionValue]="'value'"
+      [placeholder]="'Select Color Gradient'"
+    /> -->
+
+    <div class="flex gap-2">Pick a color</div>
+    <app-color-picker [field]="form.color" />
+  </div>
+
+  <ng-template #footer>
+    <p-button label="Save" (onClick)="save()" [disabled]="formInvalid()" />
+  </ng-template>
+</p-dialog>

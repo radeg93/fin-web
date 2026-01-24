@@ -1,0 +1,21 @@
+<!-- <p-fluid class="grid grid-cols-12 gap-8">
+  <div class="col-span-12 xl:col-span-12">
+    <div class="card">
+      <div class="font-semibold text-xl mb-4">Bar</div>
+      <p-chart type="bar" [data]="barData()" [options]="barOptions"></p-chart>
+    </div>
+  </div>
+</p-fluid> -->
+
+<div class="card flex flex-col h-full">
+  <div class="text-muted-color font-medium mb-4">Top Categories</div>
+  <div class="flex-1 min-h-0 w-full relative">
+    <p-chart
+      type="bar"
+      height="100%"
+      width="100%"
+      [data]="barData()"
+      [options]="barOptions"
+    ></p-chart>
+  </div>
+</div>

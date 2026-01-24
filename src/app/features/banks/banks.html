@@ -1,0 +1,64 @@
+<!-- Header Section -->
+<div class="flex justify-between items-center mb-6">
+  <div>
+    <h1 class="text-4xl font-bold mb-2">Banks</h1>
+    <p class="text-muted-color text-lg">Track and manage your banks</p>
+  </div>
+  <div class="flex gap-2">
+    <p-button label="Add Bank" icon="pi pi-plus" (onClick)="openCreateDialog()" />
+  </div>
+</div>
+
+<p-table [value]="banks()" [tableStyle]="{ 'min-width': '50rem' }">
+  <ng-template #header>
+    <tr>
+      <th class="w-1/3 pl-8!">Name</th>
+      <th class="w-1/3">Country</th>
+      <th class="w-1/3">Created At</th>
+      <th class="w-1/3"></th>
+    </tr>
+  </ng-template>
+  <ng-template #body let-bank>
+    <tr>
+      <td class="pl-8!">{{ bank.name }}</td>
+      <td>{{ bank.country }}</td>
+      <td>{{ bank.createdAt | date : 'dd.MM.yyyy' }}</td>
+      <td class="flex gap-2 pr-8!">
+        <p-button
+          icon="pi pi-pencil"
+          class="mr-2"
+          [rounded]="true"
+          [outlined]="true"
+          (click)="openEditDialog(bank.id)"
+        />
+        <p-button
+          icon="pi pi-trash"
+          severity="danger"
+          [rounded]="true"
+          [outlined]="true"
+          (click)="delete(bank)"
+        />
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
+
+<p-confirmdialog [style]="{ width: '450px' }" />
+
+<p-dialog
+  [header]="mode() === 'create' ? 'Add New Bank' : 'Edit Bank'"
+  [visible]="visibleDialog()"
+  [breakpoints]="{ '960px': '75vw' }"
+  [style]="{ width: '30vw' }"
+  [modal]="true"
+  (onHide)="closeDialog()"
+>
+  <div class="card flex flex-col gap-4">
+    <app-fin-input [field]="form.name" [label]="'Name'" [id]="'name'" />
+    <app-fin-input [field]="form.branch" [label]="'Branch'" [id]="'branch'" />
+  </div>
+
+  <ng-template #footer>
+    <p-button label="Save" (onClick)="save()" [disabled]="formInvalid()" />
+  </ng-template>
+</p-dialog>

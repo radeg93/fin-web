@@ -1,0 +1,71 @@
+<div class="layout-header">
+  <div class="layout-header-logo-container">
+    <button class="layout-menu-button layout-header-action" (click)="layoutService.onMenuToggle()">
+      <i class="pi pi-bars"></i>
+    </button>
+    <a class="layout-header-logo" routerLink="/">
+      <span>Budget App</span>
+    </a>
+  </div>
+
+  <div class="layout-header-actions">
+    <div class="layout-config-menu">
+      <button type="button" class="layout-header-action" (click)="toggleDarkMode()">
+        <i
+          [ngClass]="{
+            'pi ': true,
+            'pi-moon': layoutService.isDarkTheme(),
+            'pi-sun': !layoutService.isDarkTheme()
+          }"
+        ></i>
+      </button>
+      <div class="relative">
+        <button
+          class="layout-header-action layout-header-action-highlight"
+          pStyleClass="@next"
+          enterFromClass="hidden"
+          enterActiveClass="animate-scalein"
+          leaveToClass="hidden"
+          leaveActiveClass="animate-fadeout"
+          [hideOnOutsideClick]="true"
+        >
+          <i class="pi pi-palette"></i>
+        </button>
+        <app-configurator />
+      </div>
+    </div>
+
+    <button
+      class="layout-header-menu-button layout-header-action"
+      pStyleClass="@next"
+      enterFromClass="hidden"
+      enterActiveClass="animate-scalein"
+      leaveToClass="hidden"
+      leaveActiveClass="animate-fadeout"
+      [hideOnOutsideClick]="true"
+    >
+      <i class="pi pi-ellipsis-v"></i>
+    </button>
+
+    <div class="layout-header-menu hidden lg:block">
+      <div class="layout-header-menu-content">
+        <button type="button" class="layout-header-action">
+          <i class="pi pi-calendar"></i>
+          <span>Calendar</span>
+        </button>
+        <button type="button" class="layout-header-action">
+          <i class="pi pi-inbox"></i>
+          <span>Messages</span>
+        </button>
+        <button type="button" class="layout-header-action">
+          <i class="pi pi-user"></i>
+          <span>Profile</span>
+        </button>
+        <button type="button" class="layout-header-action" (click)="logout()">
+          <i class="pi pi-sign-out"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

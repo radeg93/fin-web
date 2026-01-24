@@ -1,0 +1,21 @@
+@if(label()) {
+<label [for]="id()">{{ label() }}</label>
+}
+<input
+  pInputText
+  [id]="id()"
+  [value]="value()"
+  (input)="handleInput($event)"
+  [class.p-invalid]="touched() && invalid()"
+  [attr.aria-invalid]="touched() && invalid()"
+  [disabled]="disabled()"
+  [readonly]="readonly()"
+  (blur)="touched.set(true)"
+/>
+@if (invalid() && touched()) { @for (error of errors(); track error) {
+<p-message severity="error" size="small" variant="simple">{{ error.message }}</p-message>
+} } @if (disabled() && disabledReasons().length > 0) { @for (reason of disabledReasons(); track
+reason) {
+<p-message severity="info" size="small" variant="simple">{{ reason.message }}</p-message>
+
+} }

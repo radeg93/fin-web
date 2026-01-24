@@ -1,0 +1,63 @@
+// Make dialog content overflow visible to allow datepicker to expand
+::ng-deep .p-dialog .p-dialog-content {
+  overflow: visible !important;
+}
+
+// Position datepicker panel above the input
+::ng-deep .datepicker-above .p-datepicker {
+  position: absolute !important;
+  bottom: 100% !important;
+  top: auto !important;
+  left: 0;
+  margin-bottom: 8px;
+  z-index: 1000;
+}
+
+// Period filter button styles
+.period-btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  background: transparent;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+  color: var(--text-color);
+  white-space: nowrap;
+
+  &:hover:not(.active) {
+    background: var(--surface-200);
+  }
+
+  &.active {
+    background: var(--primary-color);
+    color: var(--color-white) !important;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+}
+
+// Dark mode adjustments
+:host-context(.dark) {
+  .period-btn {
+    &:hover:not(.active) {
+      background: var(--surface-600);
+    }
+  }
+}
+
+// Floating action button z-index (mobile only)
+.fixed {
+  z-index: 100;
+}
+
+// Desktop filter card styling
+@media (min-width: 1024px) {
+  .card {
+    transition: box-shadow 0.2s;
+
+    &:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+  }
+}

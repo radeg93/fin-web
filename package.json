@@ -1,0 +1,67 @@
+{
+  "name": "fin-web",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "lint": "ng lint",
+    "generate:api": "openapi-generator-cli generate -i swagger.json -g typescript-angular -o src/app/api --additional-properties=providedInRoot=true"
+  },
+  "prettier": {
+    "printWidth": 100,
+    "singleQuote": true,
+    "overrides": [
+      {
+        "files": "*.html",
+        "options": {
+          "parser": "angular"
+        }
+      }
+    ]
+  },
+  "private": true,
+  "packageManager": "npm@10.9.3",
+  "dependencies": {
+    "@angular-architects/ngrx-toolkit": "^20.5.0",
+    "@angular/animations": "^21.0.3",
+    "@angular/aria": "21.0.2",
+    "@angular/common": "21.0.3",
+    "@angular/compiler": "21.0.3",
+    "@angular/core": "21.0.3",
+    "@angular/forms": "21.0.3",
+    "@angular/platform-browser": "21.0.3",
+    "@angular/router": "21.0.3",
+    "@ngrx/operators": "^20.1.0",
+    "@ngrx/signals": "^20.1.0",
+    "@primeuix/themes": "^2.0.2",
+    "chart.js": "4.5.1",
+    "primeicons": "7.0.0",
+    "primeng": "21.0.1",
+    "rxjs": "7.8.2",
+    "tailwind-merge": "3.4.0",
+    "tailwindcss-primeui": "0.6.1",
+    "tslib": "2.3.0"
+  },
+  "devDependencies": {
+    "@angular-eslint/builder": "^21.1.0",
+    "@angular-eslint/eslint-plugin": "^21.1.0",
+    "@angular-eslint/eslint-plugin-template": "^21.1.0",
+    "@angular-eslint/template-parser": "^21.1.0",
+    "@angular/build": "21.0.2",
+    "@angular/cli": "21.0.2",
+    "@angular/compiler-cli": "21.0.3",
+    "@tailwindcss/postcss": "4.1.17",
+    "@typescript-eslint/eslint-plugin": "^8.49.0",
+    "@typescript-eslint/parser": "^8.49.0",
+    "eslint": "^9.39.1",
+    "jsdom": "27.3.0",
+    "postcss": "8.5.6",
+    "tailwindcss": "4.1.17",
+    "tailwindcss-animate": "1.0.7",
+    "typescript": "5.9.2",
+    "vitest": "4.0.8"
+  }
+}

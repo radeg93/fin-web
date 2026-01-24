@@ -1,0 +1,22 @@
+<div class="layout" [class.collapsed]="collapsed()">
+  <header>
+    <button (click)="toggleSidebar()">☰</button>
+    <h1>My App</h1>
+    <span>User</span>
+  </header>
+
+  <aside>
+    <nav>
+      @for (item of items(); track $index) {
+      <a [routerLink]="item.path" routerLinkActive="active">
+        <span>{{ item.icon }}</span>
+        <span>{{ item.label }}</span>
+      </a>
+      }
+    </nav>
+  </aside>
+
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+</div>

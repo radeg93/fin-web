@@ -1,0 +1,12 @@
+<div class="card flex flex-col h-full">
+  <div class="text-muted-color font-medium mb-4">Revenue in last 12 months</div>
+  <div class="flex-1 min-h-0 w-full relative">
+    <p-chart
+      type="line"
+      height="100%"
+      width="100%"
+      [data]="chartData()"
+      [options]="chartOptions"
+    ></p-chart>
+  </div>
+</div>

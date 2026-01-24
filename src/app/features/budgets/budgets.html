@@ -1,0 +1,215 @@
+<!-- Header Section -->
+<div class="flex justify-between items-center mb-6">
+  <div>
+    <h1 class="text-4xl font-bold mb-2">Budgets</h1>
+    <p class="text-muted-color text-lg">Track and manage your spending limits</p>
+  </div>
+  <p-iconfield style="min-width: 450px;">
+    <p-inputicon styleClass="pi pi-sparkles" style="color: #10b981;" />
+    <input type="text" pInputText placeholder="Ask AI to add a budget... e.g. 'Add €200 for groceries'" style="width: 100%;" />
+  </p-iconfield>
+</div>
+
+<!-- Filters Section -->
+<div class="flex justify-between items-center mb-8">
+  <div class="flex items-center gap-3">
+    <p-button
+      icon="pi pi-chevron-left"
+      [text]="true"
+      [rounded]="true"
+      severity="secondary"
+      (onClick)="previousMonth()"
+    />
+    <p-select
+      [(ngModel)]="monthFilter"
+      [options]="monthOptions"
+      optionLabel="label"
+      optionValue="value"
+      [style]="{ width: '150px' }"
+    />
+    <p-select
+      [(ngModel)]="yearFilter"
+      [options]="yearOptions()"
+      optionLabel="label"
+      optionValue="value"
+      [style]="{ width: '120px' }"
+    />
+    <p-button
+      icon="pi pi-chevron-right"
+      [text]="true"
+      [rounded]="true"
+      severity="secondary"
+      (onClick)="nextMonth()"
+    />
+  </div>
+  <p-button label="Add Budget" icon="pi pi-plus"  (onClick)="openCreateDialog()" />
+</div>
+
+<!-- Summary Cards Section -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+  <!-- Total Budget Card -->
+  <div class="card">
+    <div class="flex justify-between items-start mb-4">
+      <span class="text-muted-color text-base">Total Budget</span>
+      <i class="pi pi-chart-pie text-muted-color text-xl!"></i>
+    </div>
+    <div class="text-4xl font-bold mb-2">
+      {{ data().totalPlanned | currency: 'EUR' : 'symbol' : '1.0-0' }}
+    </div>
+    <div class="text-muted-color text-sm">Active budgets combined</div>
+  </div>
+
+  <!-- Total Spent Card -->
+  <div class="card">
+    <div class="flex justify-between items-start mb-4">
+      <span class="text-muted-color text-base">Total Spent</span>
+      <i class="pi pi-arrow-up-right text-muted-color text-xl!"></i>
+    </div>
+    <div class="text-4xl font-bold mb-2">
+      {{ data().totalSpent | currency: 'EUR' : 'symbol' : '1.0-0' }}
+    </div>
+    <div class="text-muted-color text-sm">
+      {{ spentPercentage() | number: '1.0-0' }}% of total budget
+    </div>
+  </div>
+
+  <!-- Remaining Card -->
+  <div class="card">
+    <div class="flex justify-between items-start mb-4">
+      <span class="text-muted-color text-base">Remaining</span>
+      <i class="pi pi-wallet text-muted-color text-xl!"></i>
+    </div>
+    <div class="text-4xl font-bold mb-4">
+      {{ data().totalRemaining | currency: 'EUR' : 'symbol' : '1.0-0' }}
+    </div>
+    <p-progressbar [value]="remainingProgress()" [showValue]="false"></p-progressbar>
+  </div>
+</div>
+
+<!-- Budget Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+  @for (budget of data().budgets; track budget.id) {
+    <!-- <div
+    class="card"
+    [style.backgroundColor]="
+      budget.progress >= 1 ? '#ffe5e5' : budget.progress >= 0.8 ? '#fff7e5' : '#e5ffe5'
+    "
+  > -->
+    <!-- <div class="card" [style.backgroundColor]="budget.progress >= 1 ? '#ffe5e5' : ''"> -->
+    <div class="card">
+      <!-- Budget Header -->
+      <div class="flex justify-between items-start mb-4">
+        <div class="flex-1">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h3 class="text-xl font-semibold">{{ budget.category.name }}</h3>
+            @if (budget.progress >= 1) {
+              <i class="pi pi-exclamation-triangle mb-3 text-red-500 text-xl!"></i>
+            } @else if (budget.progress >= 0.8) {
+              <i class="pi pi-exclamation-triangle mb-3 text-yellow-500 text-xl!"></i>
+            } @else {
+              <i class="pi pi-check-circle mb-3 text-green-500 text-xl!"></i>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Section -->
+      <div class="mb-4">
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-muted-color text-sm">Progress</span>
+          <span class="font-semibold">{{ budget.progress * 100 | number: '1.0-0' }}%</span>
+        </div>
+        <p-progressbar [value]="budget.progress * 100" [showValue]="false"></p-progressbar>
+      </div>
+
+      <!-- Budget Details -->
+      <div class="mb-4">
+        <div class="flex justify-between items-center">
+          <span class="text-muted-color">Budget</span>
+          <span class="font-semibold text-lg">{{
+            budget.planned | currency: 'EUR' : 'symbol' : '1.0-0'
+          }}</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-muted-color">Spent</span>
+          <span class="font-semibold text-lg">{{
+            budget.spent | currency: 'EUR' : 'symbol' : '1.0-0'
+          }}</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-muted-color">Remaining</span>
+          <span
+            class="font-semibold text-lg"
+            [class]="budget.remaining >= 0 ? 'text-green-500' : 'text-red-500'"
+          >
+            {{ budget.remaining | currency: 'EUR' : 'symbol' : '1.0-0' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Date Range and Actions -->
+      <div class="flex justify-between items-center pt-4 border-top-1 surface-border">
+        <span class="text-muted-color text-sm">{{ budget.month }}/{{ budget.year }}</span>
+        <div class="flex gap-2">
+          <p-button
+            icon="pi pi-pencil"
+            [text]="true"
+            [rounded]="true"
+            severity="secondary"
+            (onClick)="openEditDialog(budget.id)"
+          />
+          <p-button
+            icon="pi pi-trash"
+            [text]="true"
+            [rounded]="true"
+            severity="danger"
+            (onClick)="delete(budget.id)"
+          />
+        </div>
+      </div>
+    </div>
+  }
+</div>
+
+<p-dialog
+  [header]="mode() === 'create' ? 'Add New Transaction' : 'Edit Transaction'"
+  [visible]="visibleDialog()"
+  [breakpoints]="{ '960px': '75vw' }"
+  [style]="{ width: '30vw' }"
+  [modal]="true"
+  (onHide)="closeDialog()"
+>
+  <div class="card flex flex-col gap-4">
+    <app-fin-select
+      [field]="form.categoryId"
+      [label]="'Category'"
+      [id]="'category'"
+      [options]="categories()"
+      [optionLabel]="'name'"
+      [optionValue]="'id'"
+      [placeholder]="'Select Category'"
+    />
+    <app-fin-input [field]="form.amount" [label]="'Amount'" [id]="'amount'" />
+    <app-fin-select
+      [field]="form.currency"
+      [label]="'Currency'"
+      [id]="'currency'"
+      [options]="currencies"
+      [optionLabel]="'label'"
+      [optionValue]="'value'"
+      [placeholder]="'Select Currency'"
+    />
+    <app-fin-datepicker
+      [field]="form.date"
+      [view]="'month'"
+      [dateFormat]="'MM-yy'"
+      [label]="'Date'"
+      [id]="'date'"
+    />
+  </div>
+  <ng-template #footer>
+    <p-button label="Save" (onClick)="save()" [disabled]="formInvalid()" />
+  </ng-template>
+</p-dialog>
+
+<p-confirmdialog [style]="{ width: '450px' }" />

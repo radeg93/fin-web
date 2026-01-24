@@ -1,0 +1,81 @@
+@use 'layout/mixins' as *;
+
+.layout-sidebar {
+  position: fixed;
+  width: 20rem;
+  height: 100%;
+  z-index: 999;
+  overflow-y: auto;
+  user-select: none;
+  top: 4rem;
+  transition: transform var(--layout-section-transition-duration),
+    left var(--layout-section-transition-duration);
+  background-color: var(--surface-overlay);
+}
+
+.layout-menu {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+
+  li {
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    position: relative;
+    outline: 0 none;
+    color: var(--text-color);
+    cursor: pointer;
+    padding: 1.5rem 1rem;
+    // border-radius: var(--content-border-radius);
+    transition: background-color var(--element-transition-duration),
+      box-shadow var(--element-transition-duration);
+    text-decoration: none;
+    user-select: none;
+
+    .layout-menuitem-icon {
+      margin-right: 0.5rem;
+    }
+
+    .layout-menuitem-text {
+      flex: 1;
+    }
+
+    &.active-route {
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+
+    &:hover {
+      background-color: var(--surface-hover);
+    }
+
+    &:focus {
+      @include focused-inset();
+    }
+  }
+}
+
+.layout-submenu-enter-from,
+.layout-submenu-leave-to {
+  max-height: 0;
+}
+
+.layout-submenu-enter-to,
+.layout-submenu-leave-from {
+  max-height: 1000px;
+}
+
+.layout-submenu-leave-active {
+  overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(0, 1, 0, 1);
+}
+
+.layout-submenu-enter-active {
+  overflow: hidden;
+  transition: max-height 1s ease-in-out;
+}

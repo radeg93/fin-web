@@ -1,0 +1,18 @@
+<div class="layout-sidebar">
+  <ul class="layout-menu">
+    @for (item of menuItems(); track $index) {
+    <li>
+      <a
+        [routerLink]="item.routerLink"
+        routerLinkActive="active-route"
+        [ngClass]="item.styleClass"
+        tabindex="0"
+        pRipple
+      >
+        <i [ngClass]="item.icon" class="layout-menuitem-icon"></i>
+        <span class="layout-menuitem-text">{{ item.label }}</span>
+      </a>
+    </li>
+    }
+  </ul>
+</div>

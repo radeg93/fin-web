@@ -1,0 +1,24 @@
+@if(label()) {
+<label [for]="id()">{{ label() }}</label>
+}
+<p-select
+  [id]="id()"
+  [options]="options()"
+  [optionLabel]="optionLabel()"
+  [optionValue]="optionValue()"
+  [placeholder]="placeholder()"
+  [disabled]="disabled()"
+  [readonly]="readonly()"
+  [class.p-invalid]="invalid() && touched()"
+  [attr.aria-invalid]="invalid() && touched()"
+  [ngModel]="value()"
+  (ngModelChange)="value.set($event)"
+  (blur)="touched.set(true)"
+></p-select>
+@if (invalid() && touched()) { @for (error of errors(); track error) {
+<p-message severity="error" size="small" variant="simple">{{ error.message }}</p-message>
+} } @if (disabled() && disabledReasons().length > 0) { @for (reason of disabledReasons(); track
+reason) {
+<p-message severity="info" size="small" variant="simple">{{ reason.message }}</p-message>
+
+} }
