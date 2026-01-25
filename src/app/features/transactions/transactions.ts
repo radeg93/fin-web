@@ -73,8 +73,20 @@ export class Transactions {
   readonly #toastService = inject(ToastService);
 
   protected transaction = linkedSignal(() =>
-    this.#normalize(this.#transactionsStore.transactionValue())
+    this.#normalize(this.#transactionsStore.transactionValue() ?? this.#emptyTransaction())
   );
+
+  #emptyTransaction(): TransactionEntity {
+    return {
+      id: 0,
+      categoryId: 0,
+      amount: 0,
+      accountId: 0,
+      currency: 'EUR',
+      date: new Date().toISOString(),
+      description: '',
+    } as TransactionEntity;
+  }
   protected readonly form = form(this.transaction, formSchema);
   protected readonly transactions = this.#transactionsStore.groupedTransactions;
   protected readonly categories = this.#coreStore.categoriesValue;
@@ -88,7 +100,7 @@ export class Transactions {
   protected readonly visibleDialog = model<boolean>(false);
 
   protected readonly incomeCategory = computed(() => {
-    return this.#coreStore.categoriesValue().find((category) => category.type === 'income');
+    return (this.#coreStore.categoriesValue() ?? []).find((category) => category.type === 'income');
   });
 
   protected readonly formInvalid = computed(() => {

@@ -33,7 +33,7 @@
       [field]="form.bankId"
       [label]="'Bank'"
       [id]="'bankId'"
-      [options]="banks()"
+      [options]="banks() ?? []"
       [optionLabel]="'name'"
       [optionValue]="'id'"
       [placeholder]="'Select Bank'"

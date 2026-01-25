@@ -54,7 +54,7 @@
       <i class="pi pi-chart-pie text-muted-color text-xl!"></i>
     </div>
     <div class="text-4xl font-bold mb-2">
-      {{ data().totalPlanned | currency: 'EUR' : 'symbol' : '1.0-0' }}
+      {{ data()?.totalPlanned | currency: 'EUR' : 'symbol' : '1.0-0' }}
     </div>
     <div class="text-muted-color text-sm">Active budgets combined</div>
   </div>
@@ -66,7 +66,7 @@
       <i class="pi pi-arrow-up-right text-muted-color text-xl!"></i>
     </div>
     <div class="text-4xl font-bold mb-2">
-      {{ data().totalSpent | currency: 'EUR' : 'symbol' : '1.0-0' }}
+      {{ data()?.totalSpent | currency: 'EUR' : 'symbol' : '1.0-0' }}
     </div>
     <div class="text-muted-color text-sm">
       {{ spentPercentage() | number: '1.0-0' }}% of total budget
@@ -80,7 +80,7 @@
       <i class="pi pi-wallet text-muted-color text-xl!"></i>
     </div>
     <div class="text-4xl font-bold mb-4">
-      {{ data().totalRemaining | currency: 'EUR' : 'symbol' : '1.0-0' }}
+      {{ data()?.totalRemaining | currency: 'EUR' : 'symbol' : '1.0-0' }}
     </div>
     <p-progressbar [value]="remainingProgress()" [showValue]="false"></p-progressbar>
   </div>
@@ -88,7 +88,7 @@
 
 <!-- Budget Cards Grid -->
 <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-  @for (budget of data().budgets; track budget.id) {
+  @for (budget of data()?.budgets ?? []; track budget.id) {
     <!-- <div
     class="card"
     [style.backgroundColor]="
@@ -184,7 +184,7 @@
       [field]="form.categoryId"
       [label]="'Category'"
       [id]="'category'"
-      [options]="categories()"
+      [options]="categories() ?? []"
       [optionLabel]="'name'"
       [optionValue]="'id'"
       [placeholder]="'Select Category'"

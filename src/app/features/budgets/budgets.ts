@@ -64,7 +64,21 @@ export class Budgets {
   readonly #toastService = inject(ToastService);
   readonly #confirmationService = inject(ConfirmationService);
 
-  readonly #formData = linkedSignal(() => this.#normalize(this.#budgetsStore.budgetValue()));
+  readonly #formData = linkedSignal(() => this.#normalize(this.#budgetsStore.budgetValue() ?? this.#emptyBudget()));
+
+  #emptyBudget(): BudgetPerCategoryDto {
+    return {
+      id: 0,
+      category: { id: 0, name: '' },
+      planned: 0,
+      spent: 0,
+      remaining: 0,
+      progress: 0,
+      currency: 'EUR',
+      year: new Date().getFullYear(),
+      month: new Date().getMonth() + 1,
+    } as BudgetPerCategoryDto;
+  }
   protected readonly form = form(this.#formData, formSchema);
 
   protected readonly monthFilter = signal(new Date().getMonth() + 1);
@@ -105,14 +119,16 @@ export class Budgets {
   });
 
   protected readonly spentPercentage = computed(() => {
-    const totalPlanned = this.data().totalPlanned;
-    const totalSpent = this.data().totalSpent;
+    const data = this.data();
+    const totalPlanned = data?.totalPlanned ?? 0;
+    const totalSpent = data?.totalSpent ?? 0;
     return totalPlanned === 0 ? 0 : (totalSpent / totalPlanned) * 100;
   });
 
   protected readonly remainingProgress = computed(() => {
-    const totalPlanned = this.data().totalPlanned;
-    const totalSpent = this.data().totalSpent;
+    const data = this.data();
+    const totalPlanned = data?.totalPlanned ?? 0;
+    const totalSpent = data?.totalSpent ?? 0;
     const totalRemaining = totalPlanned - totalSpent;
     return totalPlanned === 0 ? 0 : (totalRemaining / totalPlanned) * 100;
   });

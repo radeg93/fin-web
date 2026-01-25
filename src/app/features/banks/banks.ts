@@ -40,7 +40,15 @@ export class Banks {
   protected readonly visibleDialog = signal<boolean>(false);
   protected readonly mode = this.#bankStore.mode;
 
-  readonly #bank = linkedSignal(() => this.#normalize(this.#bankStore.bankValue()));
+  readonly #bank = linkedSignal(() => this.#normalize(this.#bankStore.bankValue() ?? this.#emptyBank()));
+
+  #emptyBank(): BankEntity {
+    return {
+      id: 0,
+      name: '',
+      branch: '',
+    } as BankEntity;
+  }
 
   protected readonly form = form(this.#bank, bankFormSchema);
   protected readonly formInvalid = computed(() => {

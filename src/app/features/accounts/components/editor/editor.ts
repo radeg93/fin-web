@@ -60,7 +60,19 @@ export class Editor {
   readonly #accountStore = inject(AccountStore);
   readonly #toastService = inject(ToastService);
 
-  account = linkedSignal(() => this.#normalize(this.#accountStore.accountValue()));
+  account = linkedSignal(() => this.#normalize(this.#accountStore.accountValue() ?? this.#emptyAccount()));
+
+  #emptyAccount(): AccountEntity {
+    return {
+      id: 0,
+      name: '',
+      type: 'bank',
+      balance: 0,
+      currency: 'EUR',
+      bankId: null,
+      color: '',
+    } as AccountEntity;
+  }
 
   protected readonly form = form(this.account, formSchema);
   protected readonly bankTypes = [

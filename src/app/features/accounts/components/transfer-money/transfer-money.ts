@@ -45,11 +45,11 @@ export class TransferMoney {
   protected readonly accounts = this.#accountStore.accountsValue;
 
   protected readonly accountsFromOptions = computed(() => {
-    return this.accounts().filter((account) => account.id !== this.form.toAccountId().value());
+    return (this.accounts() ?? []).filter((account) => account.id !== this.form.toAccountId().value());
   });
 
   protected readonly accountsToOptions = computed(() => {
-    return this.accounts().filter((account) => account.id !== this.form.fromAccountId().value());
+    return (this.accounts() ?? []).filter((account) => account.id !== this.form.fromAccountId().value());
   });
 
   protected readonly formInvalid = computed(() => {
