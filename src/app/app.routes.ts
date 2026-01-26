@@ -25,13 +25,16 @@ export const routes: Routes = [
       // { path: 'pages', loadChildren: () => import('./app/pages/pages.routes') },
     ],
   },
-  // Uncomment and create these routes as needed:
-  // { path: 'landing', component: Landing },
-  // { path: 'notfound', component: Notfound },
   {
     path: 'auth',
     loadChildren: () => import('./core/auth/routes').then((m) => m.authRoutes),
   },
+  // Redirects for common routes
+  { path: 'login', redirectTo: 'auth/login', pathMatch: 'full' },
+  { path: 'register', redirectTo: 'auth/register', pathMatch: 'full' },
+  // Uncomment and create these routes as needed:
+  // { path: 'landing', component: Landing },
+  // { path: 'notfound', component: Notfound },
   // { path: '**', redirectTo: '/notfound' },
 ];
 

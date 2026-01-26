@@ -85,7 +85,7 @@ export class Budgets {
   protected readonly yearFilter = signal(new Date().getFullYear());
 
   protected readonly data = this.#budgetsStore.budgetsValue;
-  protected readonly categories = this.#coreStore.categoriesValue;
+  protected readonly categories = this.#coreStore.categories;
   protected readonly currencies = [
     { value: 'EUR', label: 'EUR' },
     { value: 'USD', label: 'USD' },

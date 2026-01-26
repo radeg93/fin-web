@@ -1,12 +1,26 @@
-import { signalStore, withProps, withMethods, withState } from '@ngrx/signals';
+import { signalStore, withProps, withMethods, withState, patchState } from '@ngrx/signals';
 import { inject } from '@angular/core';
 import { CategoryService } from './api/category/services/category';
+import { BankService } from './api/bank/services/bank';
 import { ToastService } from '@shared/services/toast.service';
-import { withDevtools, withResource } from '@angular-architects/ngrx-toolkit';
+import { withDevtools } from '@angular-architects/ngrx-toolkit';
+import { rxMethod } from '@ngrx/signals/rxjs-interop';
+import { tapResponse } from '@ngrx/operators';
+import { forkJoin, pipe, switchMap } from 'rxjs';
+import { CategoryEntity } from './api/category/models/category';
+import { BankEntity } from './api/bank/models/bank';
 
-interface CoreState {}
+interface CoreState {
+  isLoaded: boolean;
+  categories: CategoryEntity[];
+  banks: BankEntity[];
+}
 
-export const initialState: CoreState = {};
+export const initialState: CoreState = {
+  isLoaded: false,
+  categories: [],
+  banks: [],
+};
 
 export const CoreStore = signalStore(
   { providedIn: 'root' },
@@ -16,32 +30,29 @@ export const CoreStore = signalStore(
 
   withProps(() => ({
     _categoryService: inject(CategoryService),
+    _bankService: inject(BankService),
     _toastService: inject(ToastService),
   })),
 
-  withResource((store) => ({
-    categories: store._categoryService.findAllResource(),
-  })),
-
   withMethods((store) => ({
-    // loadCategories: rxMethod<void>(
-    //   pipe(
-    //     switchMap(() =>
-    //       store._categoryService.findAll().pipe(
-    //         tapResponse({
-    //           next: (categories) => patchState(store, { categories: categories }),
-    //           error: () => store._toastService.showError('Error loading categories!'),
-    //         })
-    //       )
-    //     )
-    //   )
-    // ),
+    loadResources: rxMethod<void>(
+      pipe(
+        switchMap(() =>
+          forkJoin({
+            categories: store._categoryService.findAll(),
+            banks: store._bankService.findAll(),
+          }).pipe(
+            tapResponse({
+              next: ({ categories, banks }) => {
+                patchState(store, { categories, banks, isLoaded: true });
+              },
+              error: () => {
+                store._toastService.showError('Error loading resources!');
+              },
+            }),
+          ),
+        ),
+      ),
+    ),
   })),
-
-  withMethods((store) => ({
-    // initialize: () => {
-    //   console.log('initializing core store');
-    //   store.loadCategories();
-    // },
-  }))
 );

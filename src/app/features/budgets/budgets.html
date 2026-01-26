@@ -4,9 +4,14 @@
     <h1 class="text-4xl font-bold mb-2">Budgets</h1>
     <p class="text-muted-color text-lg">Track and manage your spending limits</p>
   </div>
-  <p-iconfield style="min-width: 450px;">
-    <p-inputicon styleClass="pi pi-sparkles" style="color: #10b981;" />
-    <input type="text" pInputText placeholder="Ask AI to add a budget... e.g. 'Add €200 for groceries'" style="width: 100%;" />
+  <p-iconfield style="min-width: 450px">
+    <p-inputicon styleClass="pi pi-sparkles" style="color: #10b981" />
+    <input
+      type="text"
+      pInputText
+      placeholder="Ask AI to add a budget... e.g. 'Add €200 for groceries'"
+      style="width: 100%"
+    />
   </p-iconfield>
 </div>
 
@@ -42,7 +47,7 @@
       (onClick)="nextMonth()"
     />
   </div>
-  <p-button label="Add Budget" icon="pi pi-plus"  (onClick)="openCreateDialog()" />
+  <p-button label="Add Budget" icon="pi pi-plus" (onClick)="openCreateDialog()" />
 </div>
 
 <!-- Summary Cards Section -->
@@ -184,7 +189,7 @@
       [field]="form.categoryId"
       [label]="'Category'"
       [id]="'category'"
-      [options]="categories() ?? []"
+      [options]="categories()"
       [optionLabel]="'name'"
       [optionValue]="'id'"
       [placeholder]="'Select Category'"

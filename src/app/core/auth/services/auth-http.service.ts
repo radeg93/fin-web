@@ -32,6 +32,8 @@ export class AuthHttpService {
   }
 
   getStatusResource = (): HttpResourceRef<AuthState | undefined> => {
-    return httpResource<AuthState>(() => `${this.#apiBaseUrl}/auth/status`);
+    return httpResource<AuthState>(() => `${this.#apiBaseUrl}/auth/status`, {
+      defaultValue: undefined,
+    });
   };
 }

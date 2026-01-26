@@ -1,11 +1,7 @@
-import { Component, inject, input, computed } from '@angular/core';
+import { Component, input, computed } from '@angular/core';
 import { FluidModule } from 'primeng/fluid';
 import { ChartModule } from 'primeng/chart';
-import { LayoutService } from 'src/app/core/layout-new/service/layout.service';
-import { debounceTime } from 'rxjs';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MonthlyDashboardDto } from '@core/api/dashboard/models/dashboard';
-import { hidden } from '@angular/forms/signals';
 
 export interface MonthlyData {
   month: number;
@@ -20,8 +16,6 @@ export interface MonthlyData {
   styleUrl: './dashboard-doughnut-chart.scss',
 })
 export class DashboardDoughnutChart {
-  private readonly layoutService = inject(LayoutService);
-
   readonly data = input.required<MonthlyDashboardDto>();
 
   // readonly #colors = [
@@ -98,40 +92,4 @@ export class DashboardDoughnutChart {
     },
   };
 
-  constructor() {
-    this.layoutService.configUpdate$.pipe(debounceTime(25), takeUntilDestroyed()).subscribe(() => {
-      this.initCharts();
-    });
-  }
-
-  initCharts() {
-    // this.pieData = {
-    //   labels: ['A', 'B', 'C'],
-    //   datasets: [
-    //     {
-    //       data: [540, 325, 702],
-    //       backgroundColor: [
-    //         documentStyle.getPropertyValue('--p-indigo-500'),
-    //         documentStyle.getPropertyValue('--p-purple-500'),
-    //         documentStyle.getPropertyValue('--p-teal-500'),
-    //       ],
-    //       hoverBackgroundColor: [
-    //         documentStyle.getPropertyValue('--p-indigo-400'),
-    //         documentStyle.getPropertyValue('--p-purple-400'),
-    //         documentStyle.getPropertyValue('--p-teal-400'),
-    //       ],
-    //     },
-    //   ],
-    // };
-    // this.pieOptions = {
-    //   plugins: {
-    //     legend: {
-    //       labels: {
-    //         usePointStyle: true,
-    //         color: textColor,
-    //       },
-    //     },
-    //   },
-    // };
-  }
 }

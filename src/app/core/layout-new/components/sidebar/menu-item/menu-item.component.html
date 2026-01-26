@@ -1,0 +1,46 @@
+@if (!item().separator) {
+  <li class="menu-item" [class.has-children]="item().children?.length">
+    @if (item().children?.length) {
+      <a
+        class="menu-link"
+        [class.expanded]="expanded()"
+        (click)="toggleExpand($event)"
+        tabindex="0"
+        (keydown.enter)="toggleExpand($event)"
+        (keydown.space)="toggleExpand($event)"
+      >
+        @if (item().icon) {
+          <i [class]="item().icon" class="menu-icon"></i>
+        }
+        <span class="menu-label">{{ item().label }}</span>
+        <i class="pi pi-chevron-down menu-toggle" [class.rotated]="expanded()"></i>
+      </a>
+      <ul class="submenu" [@submenu]="expanded() ? 'expanded' : 'collapsed'">
+        @for (child of item().children; track child.label) {
+          <app-menu-item [item]="child" [level]="level() + 1" />
+        }
+      </ul>
+    } @else {
+      <a
+        class="menu-link"
+        [routerLink]="item().routerLink"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="onItemClick()"
+        tabindex="0"
+      >
+        @if (item().icon) {
+          <i [class]="item().icon" class="menu-icon"></i>
+        }
+        <span class="menu-label">{{ item().label }}</span>
+        @if (item().badge) {
+          <span class="menu-badge" [attr.data-severity]="item().badgeSeverity ?? 'info'">
+            {{ item().badge }}
+          </span>
+        }
+      </a>
+    }
+  </li>
+} @else {
+  <li class="menu-separator"></li>
+}

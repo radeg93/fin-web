@@ -41,7 +41,7 @@ export const TransactionsStore = signalStore(
 
   withComputed((store) => ({
     categoriesMap: computed(() => {
-      return (store._coreStore.categoriesValue() ?? []).reduce((acc, category) => {
+      return (store._coreStore.categories() ?? []).reduce((acc, category) => {
         acc[category.id] = category.name;
         return acc;
       }, {} as Record<number, string>);
@@ -57,7 +57,7 @@ export const TransactionsStore = signalStore(
       //   }
 
       const transactions = store.transactionsValue() ?? [];
-      const categories = store._coreStore.categoriesValue() ?? [];
+      const categories = store._coreStore.categories() ?? [];
       const groupedMap = new Map<number, TransactionEntity[]>();
 
       transactions.forEach((transaction) => {

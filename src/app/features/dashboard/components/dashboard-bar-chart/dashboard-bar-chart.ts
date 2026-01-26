@@ -1,9 +1,6 @@
-import { Component, inject, input, effect, computed, afterRenderEffect } from '@angular/core';
+import { Component, input, computed } from '@angular/core';
 import { FluidModule } from 'primeng/fluid';
 import { ChartModule } from 'primeng/chart';
-import { LayoutService } from 'src/app/core/layout-new/service/layout.service';
-import { debounceTime } from 'rxjs';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MonthlyBalance } from '@core/api/dashboard/models/dashboard';
 
 export interface MonthlyData {
@@ -19,8 +16,6 @@ export interface MonthlyData {
   styleUrl: './dashboard-bar-chart.scss',
 })
 export class DashboardBarChart {
-  private readonly layoutService = inject(LayoutService);
-
   data = input.required<MonthlyBalance[]>();
 
   protected readonly labels = computed(() => this.data().map((item) => item.month));
@@ -93,9 +88,4 @@ export class DashboardBarChart {
     },
   };
 
-  constructor() {
-    this.layoutService.configUpdate$.pipe(debounceTime(25), takeUntilDestroyed()).subscribe(() => {
-      // this.initCharts();
-    });
-  }
 }

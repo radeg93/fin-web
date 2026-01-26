@@ -1,16 +1,20 @@
-import { Component, signal } from '@angular/core';
-
-import { MenuItem } from 'primeng/api';
-import { RouterModule } from '@angular/router';
+import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+
+import { MenuItem } from '../../models/menu.model';
+import { MenuItemComponent } from './menu-item/menu-item.component';
+import { LayoutService } from '../../service/layout.service';
 
 @Component({
   selector: 'app-sidebar',
-  imports: [RouterModule, CommonModule],
+  standalone: true,
+  imports: [CommonModule, MenuItemComponent],
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.scss',
 })
 export class Sidebar {
+  protected readonly layoutService = inject(LayoutService);
+
   protected readonly menuItems = signal<MenuItem[]>([
     {
       label: 'Dashboard',
@@ -45,11 +49,32 @@ export class Sidebar {
     {
       label: 'Reports',
       icon: 'pi pi-fw pi-chart-bar',
-      routerLink: ['/reports'],
+      children: [
+        {
+          label: 'Monthly Report',
+          icon: 'pi pi-fw pi-calendar',
+          routerLink: ['/reports/monthly'],
+        },
+        {
+          label: 'Annual Report',
+          icon: 'pi pi-fw pi-calendar-plus',
+          routerLink: ['/reports/annual'],
+        },
+        {
+          label: 'Categories',
+          icon: 'pi pi-fw pi-tags',
+          children: [
+            {
+              label: 'By Income',
+              routerLink: ['/reports/categories/income'],
+            },
+            {
+              label: 'By Expense',
+              routerLink: ['/reports/categories/expense'],
+            },
+          ],
+        },
+      ],
     },
   ]);
-
-  protected itemClick(event: Event) {
-    event.preventDefault();
-  }
 }

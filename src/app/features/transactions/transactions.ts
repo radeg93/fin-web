@@ -89,7 +89,7 @@ export class Transactions {
   }
   protected readonly form = form(this.transaction, formSchema);
   protected readonly transactions = this.#transactionsStore.groupedTransactions;
-  protected readonly categories = this.#coreStore.categoriesValue;
+  protected readonly categories = this.#coreStore.categories;
   protected readonly accounts = this.#accountStore.accountsValue;
   protected readonly currencies = [
     { value: 'EUR', label: 'EUR' },
@@ -100,7 +100,7 @@ export class Transactions {
   protected readonly visibleDialog = model<boolean>(false);
 
   protected readonly incomeCategory = computed(() => {
-    return (this.#coreStore.categoriesValue() ?? []).find((category) => category.type === 'income');
+    return (this.#coreStore.categories() ?? []).find((category) => category.type === 'income');
   });
 
   protected readonly formInvalid = computed(() => {
