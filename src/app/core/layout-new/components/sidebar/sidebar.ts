@@ -47,34 +47,9 @@ export class Sidebar {
       routerLink: ['/investments'],
     },
     {
-      label: 'Reports',
-      icon: 'pi pi-fw pi-chart-bar',
-      children: [
-        {
-          label: 'Monthly Report',
-          icon: 'pi pi-fw pi-calendar',
-          routerLink: ['/reports/monthly'],
-        },
-        {
-          label: 'Annual Report',
-          icon: 'pi pi-fw pi-calendar-plus',
-          routerLink: ['/reports/annual'],
-        },
-        {
-          label: 'Categories',
-          icon: 'pi pi-fw pi-tags',
-          children: [
-            {
-              label: 'By Income',
-              routerLink: ['/reports/categories/income'],
-            },
-            {
-              label: 'By Expense',
-              routerLink: ['/reports/categories/expense'],
-            },
-          ],
-        },
-      ],
+      label: 'AI Reports',
+      icon: 'pi pi-fw pi-sparkles',
+      routerLink: ['/reports'],
     },
   ]);
 }

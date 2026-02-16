@@ -19,7 +19,7 @@ import {
   TransactionEntity,
   TransactionGroup,
 } from '@core/api/transaction/models/transaction';
-import { Field, form, required, submit } from '@angular/forms/signals';
+import { FormField, form, required, submit } from '@angular/forms/signals';
 import { schema } from '@angular/forms/signals';
 import { ConfirmationService } from 'primeng/api';
 import { ToastService } from '@shared/services/toast.service';
@@ -56,7 +56,7 @@ const formSchema = schema<TransactionFormData>((schemaPath) => {
     TagModule,
     AccordionModule,
     CardModule,
-    Field,
+    FormField,
     FinInput,
     FinSelect,
     FinDatepicker,

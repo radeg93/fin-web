@@ -7,6 +7,7 @@ import { Transactions } from './features/transactions/transactions';
 import { Budgets } from './features/budgets/budgets';
 import { authGuard } from './core/auth';
 import { Banks } from './features/banks/banks';
+import { Reports } from './reports/reports';
 
 export const routes: Routes = [
   {
@@ -20,6 +21,7 @@ export const routes: Routes = [
       { path: 'accounts', component: Accounts },
       { path: 'transactions', component: Transactions },
       { path: 'budgets', component: Budgets },
+      { path: 'reports', component: Reports },
       // { path: 'uikit', loadChildren: () => import('./app/pages/uikit/uikit.routes') },
       // { path: 'documentation', component: Documentation },
       // { path: 'pages', loadChildren: () => import('./app/pages/pages.routes') },

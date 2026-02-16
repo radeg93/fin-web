@@ -7,9 +7,9 @@
   (onHide)="closeDialog()"
 >
   <div class="card flex flex-col gap-4">
-    <app-fin-input [field]="form.name" [label]="'Name'" [id]="'name'" />
+    <app-fin-input [formField]="form.name" [label]="'Name'" [id]="'name'" />
     <app-fin-select
-      [field]="form.type"
+      [formField]="form.type"
       [label]="'Type'"
       [id]="'type'"
       [options]="bankTypes"
@@ -18,9 +18,9 @@
       [placeholder]="'Select Type'"
       (valueChange)="resetBankId()"
     />
-    <app-fin-input [field]="form.balance" [label]="'Balance'" [id]="'balance'" />
+    <app-fin-input [formField]="form.balance" [label]="'Balance'" [id]="'balance'" />
     <app-fin-select
-      [field]="form.currency"
+      [formField]="form.currency"
       [label]="'Currency'"
       [id]="'currency'"
       [options]="currencies"
@@ -30,7 +30,7 @@
     />
     @if (!form.bankId().hidden()) {
     <app-fin-select
-      [field]="form.bankId"
+      [formField]="form.bankId"
       [label]="'Bank'"
       [id]="'bankId'"
       [options]="banks() ?? []"
@@ -40,7 +40,7 @@
     />
     }
     <!-- <app-fin-select
-      [field]="form.color"
+      [formField]="form.color"
       [label]="'Color'"
       [id]="'color'"
       [options]="gradients"
@@ -50,7 +50,7 @@
     /> -->
 
     <div class="flex gap-2">Pick a color</div>
-    <app-color-picker [field]="form.color" />
+    <app-color-picker [formField]="form.color" />
   </div>
 
   <ng-template #footer>

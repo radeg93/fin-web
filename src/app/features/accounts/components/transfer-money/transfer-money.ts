@@ -1,5 +1,5 @@
 import { Component, computed, effect, inject, model, signal } from '@angular/core';
-import { Field, form, required, schema, submit } from '@angular/forms/signals';
+import { FormField, form, required, schema, submit } from '@angular/forms/signals';
 import { AccountStore } from '../../account.store';
 import { CardModule } from 'primeng/card';
 import { ButtonModule } from 'primeng/button';
@@ -28,7 +28,7 @@ export const transferMoneySchema = schema<TransferMoneyFormData>((schemaPath) =>
 
 @Component({
   selector: 'app-transfer-money',
-  imports: [Field, CardModule, ButtonModule, DialogModule, FinInput, FinSelect],
+  imports: [FormField, CardModule, ButtonModule, DialogModule, FinInput, FinSelect],
   templateUrl: './transfer-money.html',
   styleUrl: './transfer-money.scss',
 })

@@ -29,7 +29,7 @@
           class="mr-2"
           [rounded]="true"
           [outlined]="true"
-          (click)="openEditDialog(bank.id)"
+          (click)="openEditDialog(bank)"
         />
         <p-button
           icon="pi pi-trash"
@@ -44,21 +44,3 @@
 </p-table>
 
 <p-confirmdialog [style]="{ width: '450px' }" />
-
-<p-dialog
-  [header]="mode() === 'create' ? 'Add New Bank' : 'Edit Bank'"
-  [visible]="visibleDialog()"
-  [breakpoints]="{ '960px': '75vw' }"
-  [style]="{ width: '30vw' }"
-  [modal]="true"
-  (onHide)="closeDialog()"
->
-  <div class="card flex flex-col gap-4">
-    <app-fin-input [field]="form.name" [label]="'Name'" [id]="'name'" />
-    <app-fin-input [field]="form.branch" [label]="'Branch'" [id]="'branch'" />
-  </div>
-
-  <ng-template #footer>
-    <p-button label="Save" (onClick)="save()" [disabled]="formInvalid()" />
-  </ng-template>
-</p-dialog>

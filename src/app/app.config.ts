@@ -13,6 +13,9 @@ import Aura from '@primeuix/themes/aura';
 import { authInterceptor } from './core/auth';
 import { Configuration } from '@core/api/configuration';
 import { ConfirmationService, MessageService } from 'primeng/api';
+import { provideDynamicForm } from '@ng-forge/dynamic-forms';
+import { withPrimeNGFields } from '@ng-forge/dynamic-forms-primeng';
+import { provideHashbrown } from '@hashbrownai/angular';
 
 /**
  * API Configuration with HttpOnly Cookie Support
@@ -38,5 +41,12 @@ export const appConfig: ApplicationConfig = {
     MessageService,
     ConfirmationService,
     { provide: Configuration, useValue: apiConfiguration },
+    provideDynamicForm(...withPrimeNGFields({ variant: 'outlined' })),
+    provideHashbrown({
+      baseUrl: 'http://localhost:3000/ai/chat',
+      middleware: [
+        (req) => ({ ...req, credentials: 'include' as RequestCredentials }),  
+      ],
+    }),
   ],
 };

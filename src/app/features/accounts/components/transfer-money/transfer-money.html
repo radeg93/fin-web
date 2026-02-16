@@ -8,7 +8,7 @@
 >
   <div class="card flex flex-col gap-4">
     <app-fin-select
-      [field]="form.fromAccountId"
+      [formField]="form.fromAccountId"
       [label]="'From Account'"
       [id]="'fromAccountId'"
       [options]="accountsFromOptions()"
@@ -17,7 +17,7 @@
     />
 
     <app-fin-select
-      [field]="form.toAccountId"
+      [formField]="form.toAccountId"
       [label]="'To Account'"
       [id]="'toAccountId'"
       [options]="accountsToOptions()"
@@ -25,7 +25,7 @@
       [optionValue]="'id'"
     />
 
-    <app-fin-input [field]="form.amount" [label]="'Amount'" [id]="'amount'" />
+    <app-fin-input [formField]="form.amount" [label]="'Amount'" [id]="'amount'" />
   </div>
 
   <ng-template #footer>

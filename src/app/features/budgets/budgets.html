@@ -186,7 +186,7 @@
 >
   <div class="card flex flex-col gap-4">
     <app-fin-select
-      [field]="form.categoryId"
+      [formField]="form.categoryId"
       [label]="'Category'"
       [id]="'category'"
       [options]="categories()"
@@ -194,9 +194,9 @@
       [optionValue]="'id'"
       [placeholder]="'Select Category'"
     />
-    <app-fin-input [field]="form.amount" [label]="'Amount'" [id]="'amount'" />
+    <app-fin-input [formField]="form.amount" [label]="'Amount'" [id]="'amount'" />
     <app-fin-select
-      [field]="form.currency"
+      [formField]="form.currency"
       [label]="'Currency'"
       [id]="'currency'"
       [options]="currencies"
@@ -205,7 +205,7 @@
       [placeholder]="'Select Currency'"
     />
     <app-fin-datepicker
-      [field]="form.date"
+      [formField]="form.date"
       [view]="'month'"
       [dateFormat]="'MM-yy'"
       [label]="'Date'"

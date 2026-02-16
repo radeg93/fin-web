@@ -12,7 +12,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { CardModule } from 'primeng/card';
 import { ButtonModule } from 'primeng/button';
-import { Field, form, hidden, required, schema, submit } from '@angular/forms/signals';
+import { FormField, form, hidden, required, schema, submit } from '@angular/forms/signals';
 import { SelectModule } from 'primeng/select';
 import { InputTextModule } from 'primeng/inputtext';
 import { DialogModule } from 'primeng/dialog';
@@ -42,7 +42,7 @@ const formSchema = schema<CreateAccountDto>((schemaPath) => {
   selector: 'app-editor',
   imports: [
     CommonModule,
-    Field,
+    FormField,
     CardModule,
     ButtonModule,
     SelectModule,

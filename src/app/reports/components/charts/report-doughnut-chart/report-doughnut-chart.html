@@ -1,0 +1,6 @@
+<div class="card p-4">
+  <div class="text-muted-color font-medium mb-4">{{ title() }}</div>
+  <div class="text-xs text-red-500 mb-2">DEBUG labels: {{ labels() | json }}</div>
+  <div class="text-xs text-red-500 mb-2">DEBUG values: {{ values() | json }}</div>
+  <p-chart type="doughnut" [data]="chartData()" [options]="chartOptions"></p-chart>
+</div>

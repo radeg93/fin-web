@@ -13,7 +13,7 @@ import { DatePickerModule } from 'primeng/datepicker';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { ProgressBar } from 'primeng/progressbar';
 import { BudgetsStore } from './budgets.store';
-import { Field, form, required, schema, submit } from '@angular/forms/signals';
+import { FormField, form, required, schema, submit } from '@angular/forms/signals';
 import { FinSelect } from '@shared/components/fin-select/fin-select';
 import { FinInput } from '@shared/components/fin-input/fin-input';
 import { FinDatepicker } from '@shared/components/fin-datepicker/fin-datepicker';
@@ -52,7 +52,7 @@ const formSchema = schema<BudgetFormData>((schemaPath) => {
     FinInput,
     FinDatepicker,
     ConfirmDialog,
-    Field,
+    FormField,
   ],
   templateUrl: './budgets.html',
   styleUrl: './budgets.scss',

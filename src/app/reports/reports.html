@@ -1,1 +1,53 @@
-<p>reports works!</p>
+<div class="flex flex-col h-full gap-4 p-4">
+  <div class="text-2xl font-semibold">AI Reports</div>
+
+  <!-- DEBUG: raw message dump -->
+  <pre class="text-xs bg-surface-100 p-2 max-h-48 overflow-auto">{{ messages() | json }}</pre>
+
+  <!-- Chat messages -->
+  <div class="flex-1 overflow-y-auto flex flex-col gap-4 min-h-0">
+    @for (message of messages(); track $index) {
+      <div
+        class="flex gap-3"
+        [class.justify-end]="message.role === 'user'"
+      >
+        @if (message.role === 'user') {
+          <div class="bg-primary text-primary-contrast rounded-xl px-4 py-2 max-w-[75%]">
+            {{ $any(message).content }}
+          </div>
+        } @else if (message.role === 'assistant') {
+          <div class="flex flex-col gap-2 w-full">
+            <hb-render-message [message]="$any(message)" />
+          </div>
+        }
+      </div>
+    }
+
+    @if (chat.isLoading()) {
+      <div class="flex gap-3">
+        <div class="bg-surface-100 dark:bg-surface-800 rounded-xl px-4 py-2">
+          <i class="pi pi-spin pi-spinner mr-2"></i>
+          Analyzing your data...
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Input area -->
+  <div class="flex gap-2 items-center">
+    <input
+      pInputText
+      class="flex-1"
+      placeholder="Ask about your finances... e.g. 'How much did I spend per category last 3 months?'"
+      [ngModel]="message()"
+      (ngModelChange)="message.set($event)"
+      (keydown.enter)="submit()"
+    />
+    <p-button
+      icon="pi pi-send"
+      [rounded]="true"
+      (onClick)="submit()"
+      [disabled]="!message().trim()"
+    />
+  </div>
+</div>
